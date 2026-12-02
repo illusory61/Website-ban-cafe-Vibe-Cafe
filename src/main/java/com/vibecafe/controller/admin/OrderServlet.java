@@ -302,7 +302,7 @@ public class OrderServlet extends HttpServlet {
             return -1;
         }
 
-        Object user = session.getAttribute("user");
+        Object user = session.getAttribute("authUser");
 
         if (user instanceof User) {
             return ((User) user).getId();
