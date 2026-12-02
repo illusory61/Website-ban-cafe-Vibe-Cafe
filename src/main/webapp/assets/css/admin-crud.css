@@ -1,0 +1,376 @@
+
+/* =====================================
+   VIBE CAFE - CRUD
+   ===================================== */
+
+.crud-page {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.crud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.crud-header h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.crud-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+.crud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.crud-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.crud-btn-primary {
+    background: #6f4e37;
+    color: white;
+}
+
+.crud-btn-primary:hover {
+    background: #493528;
+}
+
+.crud-btn-secondary {
+    background: #f1f1f1;
+    color: #444;
+}
+
+.crud-btn-secondary:hover {
+    background: #e5e5e5;
+}
+
+.crud-btn-danger {
+    background: #fff0f0;
+    color: #bd3434;
+}
+
+.crud-btn-danger:hover {
+    background: #ffe0e0;
+}
+
+.crud-btn-small {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.crud-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.crud-search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: white;
+    border: 1px solid #e8e8e8;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.crud-search svg {
+    width: 17px;
+    height: 17px;
+    color: #777;
+}
+
+.crud-search input {
+    border: none;
+    outline: none;
+    min-width: 220px;
+}
+
+.crud-table-wrapper {
+    background: white;
+    border: 1px solid #e9e9e9;
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.crud-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.crud-table th {
+    background: #fafafa;
+    padding: 16px;
+    text-align: left;
+    font-size: 12px;
+    color: #777;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+
+.crud-table td {
+    padding: 16px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.crud-table tbody tr:hover {
+    background: #fcfbfa;
+}
+
+.crud-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.crud-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.crud-description {
+    color: #888;
+    max-width: 350px;
+    line-height: 1.6;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #e7f6ec;
+    color: #27864a;
+}
+
+.status-inactive {
+    background: #f0f0f0;
+    color: #777;
+}
+
+.crud-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.crud-actions form {
+    display: inline;
+}
+
+.crud-icon-btn {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e9e9e9;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #777;
+}
+
+.crud-icon-btn:hover {
+    background: #f5f5f5;
+    color: #6f4e37;
+}
+
+.crud-icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.crud-icon-btn.danger:hover {
+    background: #fff0f0;
+    color: #b72c2c;
+}
+
+.crud-alert {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f3ece5;
+    color: #6f4e37;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.crud-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #999;
+}
+
+.crud-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+}
+
+.pagination-info {
+    color: #888;
+    font-size: 12px;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.pagination-buttons a {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 12px;
+    background: white;
+}
+
+.pagination-buttons a.active {
+    background: #6f4e37;
+    color: white;
+    border-color: #6f4e37;
+}
+
+.pagination-buttons a.disabled {
+    pointer-events: none;
+    opacity: .4;
+}
+
+/* FORM */
+
+.crud-form-card {
+    background: white;
+    border: 1px solid #e9e9e9;
+    border-radius: 14px;
+    padding: 30px;
+    max-width: 800px;
+}
+
+.crud-form-group {
+    margin-bottom: 22px;
+}
+
+.crud-form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.crud-form-group label .required {
+    color: #d43838;
+}
+
+.crud-form-group input,
+.crud-form-group textarea,
+.crud-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+}
+
+.crud-form-group input:focus,
+.crud-form-group textarea:focus,
+.crud-form-group select:focus {
+    border-color: #8b674a;
+    box-shadow: 0 0 0 3px rgba(111,78,55,.08);
+}
+
+.crud-form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.crud-form-group small {
+    display: block;
+    margin-top: 8px;
+    color: #999;
+    font-size: 11px;
+}
+
+.crud-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.crud-status-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crud-status-field select {
+    max-width: 220px;
+}
+
+@media (max-width: 600px) {
+
+    .crud-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .crud-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .crud-search {
+        width: 100%;
+    }
+
+    .crud-search input {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .crud-form-card {
+        padding: 20px;
+    }
+
+    .crud-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

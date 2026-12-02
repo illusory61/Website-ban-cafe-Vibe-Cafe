@@ -1,0 +1,302 @@
+/* =========================================
+   VIBE CAFE - SYSTEM ADMIN
+========================================= */
+
+.system-page {
+    padding: 24px;
+    color: #34251f;
+}
+
+.system-header {
+    margin-bottom: 24px;
+}
+
+.system-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    color: #4b3026;
+}
+
+.system-header p {
+    margin: 0;
+    color: #8b766b;
+}
+
+.system-card {
+    background: #fff;
+    border: 1px solid #eee5df;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.system-section {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eee5df;
+}
+
+.system-section h3,
+.system-card h3 {
+    color: #4b3026;
+    margin: 0 0 20px;
+    font-size: 18px;
+}
+
+.system-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.system-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.system-form-group label {
+    color: #775b49;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.system-form-group input,
+.system-form-group select,
+.system-form-group textarea {
+    padding: 12px;
+    border: 1px solid #ded3ca;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #43332b;
+    font-family: inherit;
+}
+
+.system-form-group input:focus,
+.system-form-group select:focus,
+.system-form-group textarea:focus {
+    border-color: #8b5e43;
+    box-shadow: 0 0 0 3px rgba(139, 94, 67, 0.1);
+}
+
+.system-description {
+    color: #8b766b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.system-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.system-save-btn,
+.system-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.system-save-btn {
+    background: #6b422f;
+    color: #fff;
+}
+
+.system-save-btn:hover {
+    background: #4b3026;
+}
+
+.system-reset-btn {
+    background: #f4eee8;
+    color: #634433;
+}
+
+.system-reset-btn:hover {
+    background: #e9dfd6;
+}
+
+/* TABLE */
+
+.system-table-wrap {
+    overflow-x: auto;
+}
+
+.system-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.system-table thead {
+    background: #faf6f2;
+}
+
+.system-table th {
+    padding: 14px;
+    text-align: left;
+    color: #775b49;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.system-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0e8e2;
+    font-size: 14px;
+    color: #43332b;
+}
+
+.system-table tbody tr:hover {
+    background: #fcfaf8;
+}
+
+.system-table input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6b422f;
+    cursor: pointer;
+}
+
+/* FILTER */
+
+.system-filter {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.system-filter input,
+.system-filter select {
+    min-width: 180px;
+    padding: 11px;
+    border: 1px solid #ded3ca;
+    border-radius: 8px;
+    outline: none;
+}
+
+.system-filter input:focus,
+.system-filter select:focus {
+    border-color: #8b5e43;
+}
+
+/* TAG */
+
+.system-action-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #f3e8dc;
+    color: #6b422f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* PAGINATION */
+
+.system-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 20px;
+    flex-wrap: wrap;
+}
+
+.system-pagination a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #f3e8dc;
+    color: #6b422f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.system-pagination a:hover {
+    background: #e9dfd6;
+}
+
+/* STATUS */
+
+.system-success {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #e8f5e9;
+    color: #256b35;
+}
+
+.system-error {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #fce5e5;
+    color: #a52c2c;
+}
+
+.system-empty {
+    text-align: center;
+    padding: 40px !important;
+    color: #968378 !important;
+}
+
+/* SWITCH */
+
+.system-switch-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.system-switch-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: #6b422f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .system-page {
+        padding: 15px;
+    }
+
+    .system-card {
+        padding: 16px;
+    }
+
+    .system-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .system-form-actions {
+        flex-direction: column;
+    }
+
+    .system-save-btn,
+    .system-reset-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .system-filter {
+        flex-direction: column;
+    }
+
+    .system-filter input,
+    .system-filter select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
