@@ -1,0 +1,162 @@
+package com.vibecafe.dao;
+
+import com.vibecafe.util.DBConnection;
+import java.sql.*;
+import java.util.*;
+
+public class CustomerSupportDAO {
+
+    // Lấy danh sách yêu cầu hỗ trợ
+    public List<Map<String, Object>> getAll(String keyword) {
+
+        List<Map<String, Object>> list = new ArrayList<>();
+
+        String sql = """
+            SELECT s.id, s.subject, s.message,
+                   s.staff_response, s.status,
+                   s.created_at, s.updated_at,
+                   u.full_name, u.email, u.phone
+            FROM customer_support s
+            JOIN users u ON s.user_id = u.id
+            WHERE (? = '' OR u.full_name LIKE ?
+                OR u.email LIKE ? OR s.subject LIKE ?)
+            ORDER BY s.created_at DESC
+        """;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            String search = keyword == null ? "" : keyword.trim();
+
+            ps.setString(1, search);
+            ps.setString(2, "%" + search + "%");
+            ps.setString(3, "%" + search + "%");
+            ps.setString(4, "%" + search + "%");
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Map<String, Object> item = new HashMap<>();
+
+                item.put("id", rs.getInt("id"));
+                item.put("subject", rs.getString("subject"));
+                item.put("message", rs.getString("message"));
+                item.put("response", rs.getString("staff_response"));
+                item.put("status", rs.getString("status"));
+                item.put("createdAt", rs.getTimestamp("created_at"));
+                item.put("fullName", rs.getString("full_name"));
+                item.put("email", rs.getString("email"));
+                item.put("phone", rs.getString("phone"));
+
+                list.add(item);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return list;
+    }
+
+    // Chi tiết yêu cầu
+    public Map<String, Object> getById(int id) {
+
+        String sql = """
+            SELECT s.*, u.full_name, u.email, u.phone
+            FROM customer_support s
+            JOIN users u ON s.user_id = u.id
+            WHERE s.id = ?
+        """;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Map<String, Object> item = new HashMap<>();
+
+                item.put("id", rs.getInt("id"));
+                item.put("subject", rs.getString("subject"));
+                item.put("message", rs.getString("message"));
+                item.put("response", rs.getString("staff_response"));
+                item.put("status", rs.getString("status"));
+                item.put("fullName", rs.getString("full_name"));
+                item.put("email", rs.getString("email"));
+                item.put("phone", rs.getString("phone"));
+
+                return item;
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    // Nhân viên cập nhật phản hồi
+    public boolean updateSupport(
+            int id, int staffId,
+            String response, String status) {
+
+        if (!status.equals("PROCESSING")
+                && !status.equals("RESOLVED")
+                && !status.equals("REJECTED")) {
+            return false;
+        }
+
+        String sql = """
+            UPDATE customer_support
+            SET staff_response = ?,
+                status = ?,
+                handled_by = ?,
+                updated_at = SYSDATETIME()
+            WHERE id = ?
+        """;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, response);
+            ps.setString(2, status);
+            ps.setInt(3, staffId);
+            ps.setInt(4, id);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    // Khách hàng gửi yêu cầu hỗ trợ
+    public boolean create(int userId, String subject,
+                          String message) {
+
+        String sql = """
+            INSERT INTO customer_support
+                (user_id, subject, message, status)
+            VALUES (?, ?, ?, 'PENDING')
+        """;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+            ps.setString(2, subject);
+            ps.setString(3, message);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+}
